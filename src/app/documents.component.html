@@ -1,0 +1,40 @@
+<section class="documents-panel">
+  <div class="documents-heading">
+    <div>
+      <span class="eyebrow">DOCUMENT LIBRARY</span>
+      <h2>Manage documents</h2>
+      <p>Upload PDFs to add them to grounded document search.</p>
+    </div>
+    <label class="upload-button">
+      Upload PDF
+      <input type="file" accept="application/pdf,.pdf" (change)="upload($event)" hidden />
+    </label>
+  </div>
+
+  @if (uploadProgress > 0) {
+    <div class="progress" aria-label="Upload progress"><span [style.width.%]="uploadProgress"></span></div>
+  }
+  @if (error) { <p class="error">{{ error }}</p> }
+  @if (loading) { <p class="state">Loading documents...</p> }
+  @else if (!documents.length) { <p class="state empty">No documents uploaded yet. Upload a PDF to get started.</p> }
+  @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Filename</th><th>Size</th><th>Uploaded</th><th>Pages</th><th>Chunks</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          @for (document of documents; track document.id) {
+            <tr>
+              <td>{{ document.originalFileName }}</td>
+              <td>{{ formatSize(document.fileSize) }}</td>
+              <td>{{ document.uploadedAt | date:'medium' }}</td>
+              <td>{{ document.pageCount }}</td>
+              <td>{{ document.chunkCount }}</td>
+              <td><span class="status" [class.failed]="document.status === 'Failed'">{{ document.status }}</span>@if (document.error) { <small>{{ document.error }}</small> }</td>
+              <td class="actions"><button type="button" (click)="openFile(document)">View</button><button type="button" (click)="downloadFile(document)">Download</button><button type="button" (click)="confirmDelete(document)">Delete</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

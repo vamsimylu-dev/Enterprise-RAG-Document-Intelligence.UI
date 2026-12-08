@@ -1,0 +1,42 @@
+@if (!authReady) {
+  <main class="auth-screen"><section class="auth-card"><span class="eyebrow">DOCUMENT INTELLIGENCE</span><h1>Restoring session</h1><p>Connecting securely...</p></section></main>
+} @else if (!authService.isAuthenticated) {
+  <main class="auth-screen">
+    <form class="auth-card" (ngSubmit)="login()">
+      <span class="eyebrow">DOCUMENT INTELLIGENCE</span>
+      <h1>Sign in</h1>
+      <p>Use your tenant account to access documents and chat.</p>
+      @if (authError) { <p class="auth-error" role="alert">{{ authError }}</p> }
+      <label>Email<input type="email" name="email" [(ngModel)]="email" autocomplete="username" required /></label>
+      <label>Password<input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required /></label>
+      <button type="submit" [disabled]="authBusy || !email.trim() || !password">{{ authBusy ? 'Signing in...' : 'Sign in' }}</button>
+    </form>
+  </main>
+} @else {
+<main class="app-shell" [class.sidebar-open]="sidebarOpen">
+  <div class="mobile-backdrop" (click)="sidebarOpen = false"></div>
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-mark">AI</span><div><strong>AI Document</strong><small>Intelligence</small></div></div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <button type="button" [class.active]="view === 'home'" (click)="navigate('home')"><span>⌂</span>Home</button>
+      <button type="button" [class.active]="view === 'documents'" (click)="navigate('documents')"><span>▤</span>Documents</button>
+      <button type="button" [class.active]="view === 'settings'" (click)="navigate('settings')"><span>⚙</span>Settings</button>
+    </nav>
+    <button type="button" class="chat-link" (click)="navigate('chat')">✦ Open AI Chat</button>
+    <div class="sidebar-footer"><span class="status-dot"></span><div><strong>Local AI workspace</strong><small>Secure and private</small></div></div>
+  </aside>
+  <section class="main-area">
+    <header class="topbar"><button class="menu-toggle" type="button" (click)="sidebarOpen = !sidebarOpen">☰</button><div><strong>{{ view === 'home' ? 'Overview' : view === 'chat' ? 'AI Chat' : view === 'documents' ? 'Documents' : 'Settings' }}</strong><span>AI Document Intelligence</span></div><div class="topbar-badge"><span></span> {{ authService.email }}</div><button type="button" (click)="logout()">Sign out</button></header>
+    <div class="content">
+      @if (view === 'home') { <app-home (openChat)="navigate('chat')" (openDocuments)="navigate('documents')"></app-home> }
+      @if (view === 'documents') { <app-documents></app-documents> }
+      @if (view === 'settings') { <app-settings></app-settings> }
+      @if (view === 'chat') {
+        <section class="chat"><div class="intro"><span class="eyebrow">DOCUMENT INTELLIGENCE</span><h2>Ask your documents</h2><p>Get clear answers grounded in your uploaded files, with citations to the source pages.</p></div>
+        <div class="messages">@for (message of messages; track $index) {<div class="message-row" [class.user-row]="message.role === 'user'"><div class="bubble" [class.user-bubble]="message.role === 'user'"><span class="sender">{{ message.role === 'user' ? 'You' : 'Assistant' }}</span><p>{{ message.text }}</p>@if (message.sources?.length) {<div class="sources"><span class="sources-title">Sources</span>@for (source of message.sources ?? []; track $index) {<span class="source">{{ source.document }} · Page {{ source.pageNumber }} · {{ source.similarity | number:'1.2-2' }}%</span>}</div>}</div></div>}</div>
+        <form class="composer" (ngSubmit)="send(); $event.preventDefault()"><input type="text" name="question" [(ngModel)]="question" placeholder="Ask a question about your documents..." [disabled]="loading" /><button type="submit" [disabled]="loading || !question.trim()">{{ loading ? 'Thinking...' : 'Send' }}</button>@if (loading) {<button type="button" (click)="cancel()">Cancel</button>}</form><p class="disclaimer">Answers grounded in your documents · Sources included</p></section>
+      }
+    </div>
+  </section>
+</main>
+}

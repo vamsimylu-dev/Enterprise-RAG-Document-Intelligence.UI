@@ -1,0 +1,14 @@
+<section class="settings-view">
+  <div class="page-heading"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>Settings</h2><p>View the active AI and document-processing configuration.</p></div><button type="button" class="refresh" (click)="refresh()">Refresh</button></div>
+  @if (loading) { <div class="state">Loading settings...</div> }
+  @else if (error) { <div class="error">{{ error }}</div> }
+  @else if (settings) {
+    <div class="settings-grid">
+      <article class="settings-card"><h3>Application</h3><div class="setting-row"><span>Application</span><strong>{{ settings.applicationName }}</strong></div><div class="setting-row"><span>Version</span><strong>{{ settings.applicationVersion }}</strong></div><div class="setting-row"><span>API connection</span><strong class="connection" [class.degraded]="settings.apiStatus !== 'Connected'"><i></i>{{ settings.apiStatus }}</strong></div></article>
+      <article class="settings-card"><h3>AI models</h3><div class="setting-row"><span>Chat model</span><strong>{{ settings.chatModel }}</strong></div><div class="setting-row"><span>Chat readiness</span><strong>{{ settings.chatModelReady ? 'Ready' : 'Unavailable' }}</strong></div><div class="setting-row"><span>Embedding model</span><strong>{{ settings.embeddingModel }}</strong></div><div class="setting-row"><span>Embedding readiness</span><strong>{{ settings.embeddingModelReady ? 'Ready' : 'Unavailable' }}</strong></div></article>
+      <article class="settings-card"><h3>RAG configuration</h3><div class="setting-row"><span>Retrieved chunks</span><strong>{{ settings.topK }}</strong></div><div class="setting-row"><span>Context per chunk</span><strong>{{ settings.contextCharactersPerChunk }} characters</strong></div><div class="setting-row"><span>Output token limit</span><strong>{{ settings.numPredict }}</strong></div><div class="setting-row"><span>CPU threads</span><strong>{{ settings.numThread }}</strong></div></article>
+      <article class="settings-card"><h3>Document storage</h3><div class="setting-row"><span>Maximum upload</span><strong>{{ formatBytes(settings.maxUploadBytes) }}</strong></div><div class="setting-row"><span>Indexed vectors</span><strong>{{ settings.vectorCount }}</strong></div><div class="setting-row"><span>Model keep-alive</span><strong>{{ settings.keepAlive }}</strong></div><div class="setting-row"><span>Storage</span><strong class="path">{{ settings.documentStoragePath }}</strong></div></article>
+    </div>
+    <p class="safe-note">Only operational configuration is displayed. Secrets and credentials are never exposed.</p>
+  }
+</section>

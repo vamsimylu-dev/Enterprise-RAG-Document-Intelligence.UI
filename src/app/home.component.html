@@ -1,0 +1,26 @@
+<section class="home-view">
+  <div class="welcome-row">
+    <div><span class="eyebrow">OVERVIEW</span><h2>AI Document Intelligence</h2><p>Manage your knowledge base and ask grounded questions from one workspace.</p></div>
+    <button class="primary-action" type="button" (click)="openDocuments.emit()">Upload document</button>
+  </div>
+
+  @if (error) { <div class="inline-error">{{ error }}</div> }
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-icon blue">▦</span><div><strong>{{ documents.length }}</strong><span>Total documents</span></div></article>
+    <article class="stat-card"><span class="stat-icon green">✓</span><div><strong>{{ indexedCount }}</strong><span>Indexed documents</span></div></article>
+    <article class="stat-card"><span class="stat-icon amber">◷</span><div><strong>{{ processingCount }}</strong><span>Processing</span></div></article>
+    <article class="stat-card"><span class="stat-icon red">!</span><div><strong>{{ failedCount }}</strong><span>Failed</span></div></article>
+  </div>
+
+  <div class="home-grid">
+    <article class="panel recent-panel">
+      <div class="panel-heading"><div><h3>Recent documents</h3><p>Your latest uploads and indexing activity.</p></div><button type="button" class="text-action" (click)="refresh()">Refresh</button></div>
+      @if (loading) { <div class="panel-state">Loading documents...</div> }
+      @else if (!recentDocuments.length) { <div class="panel-state">No documents uploaded yet.</div> }
+      @else {
+        <div class="recent-list">@for (document of recentDocuments; track document.id) {<div class="recent-item"><span class="file-icon">PDF</span><div class="file-copy"><strong>{{ document.originalFileName }}</strong><span>{{ formatSize(document.fileSize) }} · {{ document.pageCount }} pages</span></div><span class="status-pill" [class.failed]="document.status === 'Failed'">{{ document.status }}</span></div>}</div>
+      }
+    </article>
+    <article class="panel quick-panel"><span class="quick-kicker">GET STARTED</span><h3>Ask your documents</h3><p>Use the AI chat to get concise, source-backed answers from your indexed PDFs.</p><button type="button" class="secondary-action" (click)="openChat.emit()">Open AI Chat <span>→</span></button></article>
+  </div>
+</section>

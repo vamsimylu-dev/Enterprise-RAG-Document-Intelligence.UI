@@ -1,0 +1,22 @@
+:host { display: block; }
+.documents-panel { width: min(1180px, calc(100% - 48px)); margin: 28px auto 0; padding: 34px 40px; border: 1px solid #dee6f1; border-radius: 24px; background: rgb(255 255 255 / 96%); box-shadow: 0 24px 70px rgb(28 55 91 / 8%); }
+.documents-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #edf1f6; }
+h2 { margin: 0; color: #1b2d48; font-size: 30px; letter-spacing: -0.04em; }
+.documents-heading p { margin: 10px 0 0; color: #738097; }
+.eyebrow { display: block; margin-bottom: 12px; color: #356ba9; font-size: 10px; font-weight: 750; letter-spacing: .13em; }
+.upload-button { padding: 12px 18px; border-radius: 12px; background: #24558e; color: white; cursor: pointer; font-weight: 700; white-space: nowrap; }
+.progress { height: 7px; margin: 20px 0; overflow: hidden; border-radius: 99px; background: #e6edf6; }
+.progress span { display: block; height: 100%; background: #4c8ed1; transition: width 150ms ease; }
+.error { padding: 12px; border: 1px solid #f0caca; border-radius: 10px; background: #fff3f3; color: #a03838; }
+.state { padding: 50px 10px; color: #738097; text-align: center; }
+.table-wrap { overflow-x: auto; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { color: #536982; font-size: 11px; text-align: left; text-transform: uppercase; letter-spacing: .04em; }
+th, td { padding: 14px 10px; border-bottom: 1px solid #edf1f6; vertical-align: middle; }
+.status { display: inline-block; padding: 5px 9px; border-radius: 99px; background: #eaf3ff; color: #28619c; font-size: 11px; font-weight: 700; }
+.status.failed { background: #fff0f0; color: #a03838; }
+td small { display: block; max-width: 180px; margin-top: 5px; color: #a03838; }
+.actions { white-space: nowrap; }
+.actions a, .actions button { margin-right: 10px; border: 0; background: none; color: #28619c; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; }
+.actions button { color: #a03838; }
+@media (max-width: 720px) { .documents-panel { width: calc(100% - 24px); padding: 24px 18px; } .documents-heading { flex-direction: column; } }
